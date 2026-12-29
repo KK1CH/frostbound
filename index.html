@@ -6,7 +6,7 @@ main{padding:36px 0 75px}.row{margin-bottom:27px;gap:20px;flex-wrap:wrap}h2{font
 @media(max-width:850px){.wrap{width:90%}.grid{grid-template-columns:1fr 1fr}.hero{background-position:66% center}.hero p{max-width:350px}.hero .wrap{min-height:440px}}
 @media(max-width:680px){header .wrap{height:62px}.logo{font-size:16px;gap:8px}.logo svg{width:32px}.hero{background-position:73% center;background-image:linear-gradient(0deg,#0b1118 2%,#06101cbf 38%,transparent 78%),url(hero.webp)}.hero .wrap{padding:220px 0 30px;justify-content:end}.hero p{font-size:16px}h1{font-size:13.6vw;margin:14px 0 8px}.tag{font-size:12px}.grid{grid-template-columns:1fr}.filters{gap:2px}.filters button{padding:8px 11px}.row{gap:15px;margin-bottom:17px}main{padding-top:27px}article{padding:32px 22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
-article .credit{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}article .credit strong{color:var(--gold);white-space:nowrap}article .credit{font-size:16px;text-wrap:pretty}.smile{white-space:nowrap}.smile b{font:400 1.1em/1 Arial,sans-serif;-webkit-text-stroke:.35px;vertical-align:-.02em;letter-spacing:.5px}article .aside{font-size:14px;opacity:.50;margin-top:8px}article .credit{margin-bottom:0}article .draft{font-size:14px;color:#aab8c5}</style>
+article .credit{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}article .credit strong{color:var(--gold);white-space:nowrap}article .credit{font-size:16px;text-wrap:pretty}.smile{white-space:nowrap}.smile b{font:400 1.1em/1 Arial,sans-serif;-webkit-text-stroke:.35px;vertical-align:-.02em;letter-spacing:.5px}article .aside{font-size:14px;opacity:.50;margin-top:8px}article .credit{margin-bottom:0}article .draft{font-size:14px;color:#aab8c5}article li{line-height:1.6;color:#c5d0dc}.filters{flex-wrap:wrap}article,.card{overflow-wrap:anywhere}img.art{object-fit:cover;aspect-ratio:2/1}</style>
 <svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence baseFrequency=".39" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0.3"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <header><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 2 41 13V33L22 44 3 33V13Z"/><path d="M3 32 15 15 26 31M20 22 27 12 41 32M12 37 18 28 26 41M27 27 34 36"/></svg>FROSTBOUND</a>
 <button class="about" onclick="about()">О проекте</button></div></header>
@@ -14,11 +14,11 @@ article .credit{border-top:1px solid var(--line);padding-top:20px;margin-top:24p
 <main class="wrap" id="log"><div class="row"><h2>Дневник разработки</h2><div class="filters"></div></div><div class="grid"></div></main>
 <footer class="wrap"><span>FROSTBOUND · Проект «Ковчег»</span><span>Сборка в разработке · Иллюстрации — концепт-арт</span></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
-<script src="posts.js"></script><script>
+<script src="format.js"></script><script src="posts.js"></script><script>
 const $=q=>document.querySelector(q),dialog=$('dialog')
 const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const posts=entries.map(e=>[e.category,e.date,e.title,e.summary,...e.paragraphs].map(escapeText))
-const cover=i=>art(Math.max(0,['Моды','Карта','Лор'].indexOf(posts[i][0])))
+const cover=i=>mediaPath(entries[i].cover)?'<img class="art" style="object-fit:cover;height:auto" alt="" src="'+entries[i].cover+'">':art(Math.max(0,['Моды','Карта','Лор'].indexOf(posts[i][0])))
 const art=i=>'<div class="art" style="--y:'+i*50+'%"></div>',meta=p=>'<div class="meta"><small>'+p[0]+'</small>'+p[1]+'</div>'
 function render(f){if(!posts.length){$('.filters').hidden=true;$('.grid').innerHTML='<p style="grid-column:1/-1">Скоро здесь появится первая запись</p>';return}$('.filters').innerHTML=['Все',...new Set(posts.map(p=>p[0]))].map(t=>'<button aria-pressed="'+(t===f)+'">'+t+'</button>').join('');$('.grid').innerHTML=posts.map((p,i)=>f==='Все'||p[0]===f?'<button class="card" onclick="readPost('+i+')">'+cover(i)+'<div class="copy">'+meta(p)+'<h3>'+p[2]+'</h3><p>'+p[3]+'</p></div></button>':'').join('')}
 render('Все')
@@ -33,7 +33,7 @@ function route(){
 }
 addEventListener('hashchange',route)
 dialog.addEventListener('close',()=>{if(slugs.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)})
-function openPost(i){let p=posts[i];show(p[2],p.slice(4).map(t=>'<p>'+t+'</p>').join(''),cover(i),meta(p))}
+function openPost(i){let p=posts[i];show(p[2],formatPost(entries[i].paragraphs),cover(i),meta(p))}
 function about(){show('Проект «Ковчег»','<p>FROSTBOUND — постапокалиптическая сборка для мультиплеера в Minecraft Java 1.20.1 на Forge. После климатической катастрофы на Балканах наступила вечная зима. Вместе с отрядом вы исследуете хранилища «Ковчега» и сами решаете, куда отправиться дальше.</p><p>В основе карты — горные пейзажи бывшей Югославии. По пути к хранилищу отряду предстоит выбирать между коротким переходом через заснеженный перевал и долгим обходом по речной долине. В экспедициях пригодятся и умение ориентироваться на местности, и внимание к деталям в уцелевших документах.</p><p>Для сборки мы разрабатываем собственные моды. Один из них, Frostwood, позволяет снегу накапливаться на ветвях деревьев. Если расчистить ветку во время снегопада, со временем она снова побелеет.</p><p class="draft">Изображения показывают визуальную идею проекта и могут отличаться от игры.</p><p class="credit">Большую часть технической работы выполнила модель <strong>ChatGPT Astra 6.3</strong>, в том числе и этот сайт&nbsp;<span class="smile"><b>:</b>)</span></p><p class="aside">Не ругайте бедного студента вайбкодера за ошибки в сборке, изначально она вообще создавалась только для друзей</p>',art(1))}
 $('#close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 const c=$('canvas'),ctx=c.getContext('2d'),flakes=Array.from({length:105},()=>[Math.random(),Math.random(),.45+Math.random()*1.5])
