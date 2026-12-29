@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Редактор · FROSTBOUND</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 4% 70px;background:#0b1118;color:#edf3f7;font:16px/1.5 Arial,sans-serif;color-scheme:dark}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #293847}header b{letter-spacing:2px}a,small,summary{color:#ffaf58}a{text-decoration:none}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:38px;margin-top:30px}button,input,textarea,select,.file{font:inherit;color:inherit;background:#111c28;border:1px solid #324252;padding:9px 13px;border-radius:6px;max-width:100%}button,summary,.file{cursor:pointer}button:hover,.file:hover,button.active{border-color:#ffaf58}button:disabled{opacity:.55}input,textarea,select,aside button{width:100%}textarea{resize:vertical;display:block}button,.file{font-size:14px;font-weight:bold}.gold{color:#151c21;background:#ffaf58;border-color:#ffaf58}h1{font-size:28px;margin:0 0 16px}label,aside h2{display:block;color:#bbcbd8;font-size:14px;margin:15px 0 5px}aside h2{letter-spacing:1px;text-transform:uppercase;margin-top:26px}aside button{text-align:left;margin-bottom:6px;overflow-wrap:anywhere}.bar>*{margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{margin:12px 0;gap:6px}p,#status,#saved{color:#aabed0}#saved,#status,details{font-size:14px}#status{color:#ffd096;white-space:pre-wrap}#status:empty{display:none}dialog{border:1px solid #40505e;background:#101923;color:white;border-radius:10px;width:min(670px,95vw);padding:24px;max-height:90dvh;overflow-wrap:anywhere}dialog::backdrop{background:#02070dda}dialog button:first-child{position:sticky;top:0;float:right;z-index:1}article p{font-size:17px;color:#c5d0dc}#sample{aspect-ratio:2;background:url(art.webp) center var(--y)/100% 300%;border-radius:6px}#thumb{max-height:115px;max-width:100%;border-radius:5px}#thumb:not([src]){display:none}#tools button{padding:7px 10px}fieldset{border:0;padding:0;margin:0;min-width:0}details{margin-top:20px}#err{color:#ffb89a}#danger{color:#ffb89a;margin-left:auto}input:focus,textarea:focus{outline:1px solid #ffaf58}#title{font-weight:bold;font-size:19px}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:22px;margin-top:18px}aside h2{margin:10px 0 4px}aside button{width:auto;margin-right:5px}.pair{grid-template-columns:1fr;gap:0}header b{font-size:14px}#danger{margin:0}input,select,textarea{font-size:16px}}
+</style>
+<header><b>FROSTBOUND <small> / Редактор</small></b><a href="./" target="_blank" rel="noopener">Открыть сайт</a></header>
+<main><aside><button id="new" class="gold">＋ Новая запись</button><h2>Черновики</h2><div id="drafts"></div><h2>На сайте</h2><div id="published"></div><details><summary>Как подключить GitHub</summary><p>Создай <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">Fine-grained token</a>. Выбери Only select repositories → KK1CH/frostbound. В Repository permissions дай Contents → Read and write. Установи срок действия.</p><p>Введи ключ только при публикации. Он отправляется в API GitHub и очищается после попытки. Не пересылай его и не добавляй в файлы сайта.</p></details></aside>
+<section><fieldset id="fields"><h1 id="mode">Новая запись</h1><label for="title">Заголовок</label><input id="title" maxlength="160" placeholder="Что изменилось в сборке?">
+<div class="pair"><div><label for="category">Категория</label><input id="category" list="cats" value="Моды" maxlength="32"><datalist id="cats"><option>Моды</option><option>Карта</option><option>Лор</option><option>Новости</option></datalist></div><div><label for="date">Дата записи</label><input id="date" type="date"></div></div>
+<label for="summary">Краткое описание на карточке</label><textarea rows="2" id="summary" maxlength="350"></textarea>
+<div class="bar"><label class="file">Выбрать обложку<input hidden type="file" accept="image/*" id="cover"></label><button id="clear">Вернуть стандартную</button></div><img id="thumb" alt="Обложка">
+<label for="text">Текст статьи</label><div class="bar" id="tools"><button data-mark="**">Жирный</button><button data-mark="*"><i>Курсив</i></button><button data-mark="## ">Подзаголовок</button><button data-mark="- ">Список</button><button data-mark="[">Ссылка</button><label class="file">＋ Снимок<input hidden type="file" accept="image/*" id="photo"></label></div><textarea rows="11" id="text" placeholder="Каждая новая строка — отдельный абзац. Снимки можно вставлять через Ctrl + V."></textarea>
+<div id="saved"></div><div class="bar"><button id="preview">Предпросмотр</button><button class="gold" id="publish">Опубликовать</button><button id="danger">Удалить черновик</button></div></fieldset><p id="status" role="status"></p><details><summary>Где хранятся черновики?</summary><p>Только в этом браузере на этом устройстве. Очистка данных сайта удалит их. Картинки сжимаются в WebP. Дата на карточке не откладывает публикацию. Удаление черновика не удаляет статью с сайта.</p></details></section></main>
+<dialog id="view"><button onclick="this.parentNode.close()">Закрыть</button><div id="sample"></div><article></article></dialog>
+<dialog id="confirm"><h2>Публикация на GitHub Pages</h2><p id="question"></p><p>Текст и выбранные изображения станут общедоступными в KK1CH/frostbound и останутся в истории GitHub. Обновление сайта может занять несколько минут.</p><label for="key">Ключ GitHub · Contents — Read and write</label><input id="key" type="password" autocomplete="off" placeholder="github_pat_…"><p id="err" role="alert"></p><div class="bar"><button id="send" class="gold">Подтвердить публикацию</button><button id="cancel">Отмена</button></div></dialog>
+<script src="format.js"></script><script src="posts.js"></script><script>
+const el=id=>document.getElementById(id),txt=el('text'),modal=el('confirm'),fields=['title','category','date','summary','text'],storeKey='frostbound-editor-v1'
+if(window.top&&window.top!==window.self)throw Error("Открой редактор в отдельном окне");let drafts={},d,busy=false,dirty=false,items=entries.slice()
+try{drafts=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+function flash(t){el('status').textContent=t}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(drafts));dirty=false;el('saved').textContent='Черновик сохранён в этом браузере'}catch{dirty=true;el('saved').textContent='Не удалось сохранить черновик. Освободи место или скопируй текст перед выходом.'}}
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}}
+function lists(){
+ for(const [id,arr] of [['drafts',Object.values(drafts)],['published',items]]){
+ const node=el(id);node.textContent=arr.length?'':'Пока пусто'
+ for(const entry of arr){const b=document.createElement('button');b.textContent=entry.title||'Без названия';b.classList.toggle('active',entry.id===d.id);b.onclick=()=>load(drafts[entry.id]||entry);node.append(b)}
+ }}
+function load(obj){
+ if(busy||dirty&&!confirm('Последние изменения не сохранены. Продолжить?'))return
+ dirty=false
+ const today=new Date()
+ d=obj?.images?obj:{id:obj?.id||'post-'+crypto.randomUUID().slice(0,12),title:obj?.title||'',category:obj?.category||'Моды',date:obj?.iso||[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'),summary:obj?.summary||'',text:obj?.paragraphs.join('\n')||'',images:{},cover:obj?.cover||'',base:obj||null}
+ fields.forEach(k=>el(k).value=d[k]);el('mode').textContent=d.base?'Редактирование записи':'Новая запись';el('publish').textContent=d.base?'Обновить статью':'Опубликовать'
+ el('saved').textContent=drafts[d.id]?'Локальный черновик':'Изменения сохраняются в браузере';flash('');thumb();lists()
+}
+function thumb(){if(mediaPath(d.cover,true))el('thumb').src=d.cover;else el('thumb').removeAttribute('src')}
+function save(){fields.forEach(k=>d[k]=el(k).value);drafts[d.id]=d;persist();lists()}
+el('fields').oninput=e=>{if(fields.includes(e.target.id))save()}
+el('new').onclick=()=>load()
+el('danger').onclick=()=>{if(confirm('Удалить локальный черновик?')){delete drafts[d.id];persist();load()}}
+el('clear').onclick=()=>{d.cover='';thumb();save()}
+function insert(v){txt.setRangeText(v,txt.selectionStart,txt.selectionEnd,'end');txt.focus();save()}
+el('tools').onclick=e=>{
+ const m=e.target.closest('button')?.dataset.mark;if(!m)return
+ let v=txt.value.slice(txt.selectionStart,txt.selectionEnd)||'Текст'
+ if(m==='['){let u=prompt('Адрес ссылки','https://');if(u?.startsWith('https://'))insert('['+v+']('+u+')');return}
+ insert(m.endsWith(' ')?(txt.selectionStart&&txt.value[txt.selectionStart-1]!=='\n'?'\n':'')+v.split('\n').map(l=>m+l).join('\n'):m+v+m)
+}
+async function picture(file,cover){
+ if(!file||busy)return
+ busy=true;el('fields').disabled=true
+ try{
+ const img=await createImageBitmap(file),scale=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas')
+ c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
+ const url=c.toDataURL('image/webp',.83)
+ if(!mediaPath(url,true))throw Error()
+ if(cover){d.cover=url;thumb();save()}else{let tag='!снимок-'+crypto.randomUUID().slice(0,6);d.images[tag]=url;insert('\n'+tag+'\n')}
+ }catch{flash('Не удалось обработать файл. Попробуй PNG или JPEG.')}finally{busy=false;el('fields').disabled=false}
+}
+for(const id of ['cover','photo'])el(id).onchange=e=>{picture(e.target.files[0],id==='cover');e.target.value=''}
+txt.onpaste=e=>{let f=e.clipboardData.files[0];if(f?.type.startsWith('image/')){e.preventDefault();picture(f,false)}}
+function entry(){
+ const lines=d.text.split('\n').map(l=>l.trim()).filter(Boolean)
+ if(lines.some(l=>l.startsWith('!снимок-')&&!Object.hasOwn(d.images,l)))throw Error('Проверь метки снимков. Каждая должна занимать отдельную строку.')
+ return {id:d.id,title:d.title.trim(),category:d.category.trim(),date:d.date?new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'',iso:d.date,summary:d.summary.trim(),cover:d.cover,paragraphs:lines.map(l=>Object.hasOwn(d.images,l)?'!'+d.images[l]:l)}
+}
+el('preview').onclick=()=>{
+ try{const p=entry(),s=el('sample');s.style.background=mediaPath(p.cover,true)?'center/cover url("'+p.cover+'")':'';s.style.setProperty('--y',Math.max(0,['Моды','Карта','Лор'].indexOf(p.category))*50+'%')
+ document.querySelector('article').innerHTML='<small>'+safe(p.category)+' · '+safe(p.date)+'</small><h2>'+safe(p.title)+'</h2>'+formatPost(p.paragraphs,true);el('view').showModal();el('view').scrollTop=0
+ }catch(e){flash(e.message)}
+}
+el('publish').onclick=()=>{
+ try{const p=entry();if(!p.title||!p.category||!p.summary||!p.date||!p.paragraphs.length||p.category==='Все')throw Error('Заполни все поля и выбери категорию отличную от «Все».')
+ el('question').textContent=(d.base?'Обновить':'Опубликовать')+' «'+p.title+'»?';el('err').textContent='';modal.showModal()
+ }catch(e){flash(e.message)}
+}
+el('cancel').onclick=()=>modal.close()
+modal.onclose=()=>el('key').value=''
+modal.oncancel=e=>{if(busy)e.preventDefault()}
+function encode(t){const bytes=new TextEncoder().encode(t);let s='';for(let i=0;i<bytes.length;i+=16000)s+=String.fromCharCode(...bytes.subarray(i,i+16000));return btoa(s)}
+async function publish(p,token){
+ async function request(path,data){
+ const r=await fetch('https://api.github.com/repos/KK1CH/frostbound/contents/'+path,{method:data?'PUT':'GET',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:data?JSON.stringify({...data,branch:'main'}):undefined})
+ if(!r.ok)throw Error([401,403,404].includes(r.status)?'Проверь ключ и право Contents → Read and write.':r.status===409?'Конфликт версий. Обнови страницу и проверь статью.':'GitHub вернул ошибку '+r.status+'. Проверь репозиторий перед повтором.')
+ return r.json()
+ }
+ const file=await request('posts.js?ref=main')
+ const raw=new TextDecoder().decode(Uint8Array.from(atob(file.content),x=>x.charCodeAt(0)))
+ const match=raw.match(/const entries\s*=\s*(\[[\s\S]*?\])\s*;\s*(?:\/\*[\s\S]*?\*\/\s*)?(?:\/\/[^\n]*\s*)*$/)
+ if(!match)throw Error('Формат posts.js изменился. Запись остановлена.')
+ const arr=JSON.parse(match[1]),idx=arr.findIndex(x=>x.id===p.id)
+ if(JSON.stringify(arr[idx]||null)!==JSON.stringify(d.base))throw Error('Запись уже изменилась на GitHub. Скопируй текст, обнови страницу и сравни версии.')
+ async function upload(url){
+ if(!url.startsWith('data:'))return url
+ const path='media/'+crypto.randomUUID()+'.webp'
+ await request(path,{message:'Снимок для '+p.id,content:url.split(',')[1]});return path
+ }
+ p.cover=await upload(p.cover)
+ for(let i=0;i<p.paragraphs.length;i++)if(p.paragraphs[i].startsWith('!data:image/webp;base64,'))p.paragraphs[i]='!'+await upload(p.paragraphs[i].slice(1))
+ if(idx<0)arr.unshift(p);else arr[idx]=p
+ const content=encode('const entries = '+JSON.stringify(arr,null,2)+';\n')
+ if(content.length>1300000)throw Error('Файл записей достиг лимита редактора.')
+ await request('posts.js',{sha:file.sha,message:'Дневник · '+p.title,content})
+ return arr
+}
+el('send').onclick=async()=>{
+ const token=el('key').value.trim();if(!token){el('err').textContent='Введи ключ GitHub.';return}
+ el('key').value='';busy=true;el('cancel').disabled=el('send').disabled=true;el('err').textContent='Загрузка в GitHub…'
+ try{const p=entry();items=await publish(p,token);delete drafts[d.id];persist();busy=false;modal.close();load(p);flash('Сохранено в GitHub. После обновления Pages открой https://kk1ch.github.io/frostbound/#'+p.id)}
+ catch(e){el('err').textContent=e.message+' Черновик остался в редакторе.'}
+ finally{busy=false;el('cancel').disabled=el('send').disabled=false}
+}
+load(Object.values(drafts)[0])
+</script></html>
