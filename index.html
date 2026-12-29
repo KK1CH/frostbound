@@ -6,16 +6,51 @@ main{padding:36px 0 75px}.row{margin-bottom:27px;gap:20px;flex-wrap:wrap}h2{font
 @media(max-width:850px){.wrap{width:90%}.grid{grid-template-columns:1fr 1fr}.hero{background-position:66% center}.hero p{max-width:350px}.hero .wrap{min-height:440px}}
 @media(max-width:680px){header .wrap{height:62px}.logo{font-size:16px;gap:8px}.logo svg{width:32px}.hero{background-position:73% center;background-image:linear-gradient(0deg,#0b1118 2%,#06101cbf 38%,transparent 78%),url(hero.webp)}.hero .wrap{padding:220px 0 30px;justify-content:end}.hero p{font-size:16px}h1{font-size:13.6vw;margin:14px 0 8px}.tag{font-size:12px}.grid{grid-template-columns:1fr}.filters{gap:2px}.filters button{padding:8px 11px}.row{gap:15px;margin-bottom:17px}main{padding-top:27px}article{padding:32px 22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
-article .credit{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}article .credit strong{color:var(--gold);white-space:nowrap}article .credit{font-size:16px;text-wrap:pretty}.smile{white-space:nowrap}.smile b{font:400 1.1em/1 Arial,sans-serif;-webkit-text-stroke:.35px;vertical-align:-.02em;letter-spacing:.5px}article .aside{font-size:14px;opacity:.50;margin-top:8px}article .credit{margin-bottom:0}article .draft{font-size:14px;color:#aab8c5}article li{line-height:1.6;color:#c5d0dc}.filters{flex-wrap:wrap}article,.card{overflow-wrap:anywhere}img.art{object-fit:cover;aspect-ratio:2/1}</style>
+article .credit{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}article .credit strong{color:var(--gold);white-space:nowrap}article .credit{font-size:16px;text-wrap:pretty}.smile{white-space:nowrap}.smile b{font:400 1.1em/1 Arial,sans-serif;-webkit-text-stroke:.35px;vertical-align:-.02em;letter-spacing:.5px}article .aside{font-size:14px;opacity:.50;margin-top:8px}article .credit{margin-bottom:0}article .draft{font-size:14px;color:#aab8c5}article li{line-height:1.6;color:#c5d0dc}.filters{flex-wrap:wrap}article,.card{overflow-wrap:anywhere}img.art{object-fit:cover;aspect-ratio:2/1}*{scrollbar-color:#485c70 #101923;scrollbar-width:thin}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:#101923}::-webkit-scrollbar-thumb{background:#485c70;border:2px solid #101923;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#738aa1}
+header nav{display:flex;align-items:center;gap:26px}
+#mods{border-top:1px solid var(--line);padding:40px 0 64px;scroll-margin-top:12px}
+#mods h2{margin-bottom:24px}
+.modlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.modbox{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,36px);border:1px solid #293847;border-radius:9px;background:linear-gradient(115deg,#152330,#101923)}
+.modbox h3{margin:0;font-size:25px}
+.modname{display:flex;align-items:center;gap:14px;color:#ffaf58;margin-bottom:16px}
+.modname h3{color:#edf3f7}
+.modbox p{margin-bottom:16px}
+.modbox .req{font-size:14px;color:#9eb0c1;margin-top:auto}
+.modbox a,.modbox .pending{font-size:14px;font-weight:bold;display:inline-block}
+.modbox a{background:#ffaf58;padding:11px 16px;color:#101923;border-radius:5px}
+.modbox a:hover{background:#ffc483}
+.pending{color:#ffb769}
+@media(max-width:740px){.modlist{grid-template-columns:1fr}header nav{gap:16px}}
+@media(max-width:530px){header .wrap{height:auto;flex-direction:column;padding:13px 0;gap:12px}header nav{gap:28px}.about{font-size:14px}}
+</style>
 <svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence baseFrequency=".39" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0.3"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <header><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 2 41 13V33L22 44 3 33V13Z"/><path d="M3 32 15 15 26 31M20 22 27 12 41 32M12 37 18 28 26 41M27 27 34 36"/></svg>FROSTBOUND</a>
-<button class="about" onclick="about()">О проекте</button></div></header>
+<nav><a class="about" href="#mods">Авторские моды</a><button class="about" onclick="about()">О проекте</button></nav></div></header>
 <section class="hero"><canvas></canvas><div class="wrap"><div class="tag">Проект «Ковчег»</div><h1>FROSTBOUND</h1><p>После климатической катастрофы Балканы погрузились в вечную зиму. Соберите отряд, проложите путь через горные перевалы и исследуйте хранилища «Ковчега».</p></div></section>
 <main class="wrap" id="log"><div class="row"><h2>Дневник разработки</h2><div class="filters"></div></div><div class="grid"></div></main>
+<section id="mods" class="wrap"><h2>Авторские моды</h2><div class="modlist">
+<div class="modbox"><div class="modname"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 2 9 14h5L6 22h6l-9 7h30l-9-7h6l-8-8h5Z M18 29v6"/></svg><h3>Frostwood</h3></div>
+<p>Во время снегопада снег накапливается на ветках и листве деревьев. Его можно счистить лопатой или стряхнуть при рубке.</p>
+<p class="req">Minecraft 1.20.1 · Forge · Нужен Dynamic Trees</p>
+<span class="pending" id="frostwood">Готовим страницу на Modrinth</span></div>
+<div class="modbox"><div class="modname"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13h15a5 5 0 1 0-5-5M8 19h20a5 5 0 1 0-5-5M3 25h15a4 4 0 1 1-4 4"/></svg><h3>Frostbound Snow</h3></div>
+<p>Ветер переносит снег по земле, а за игроками остаются следы. Сугробы можно расчищать лопатой, и рядом с источниками тепла снег тает.</p>
+<p class="req">Minecraft 1.20.1 · Forge</p>
+<span class="pending" id="frostboundsnow">Готовим страницу на Modrinth</span></div>
+</div></section>
 <footer class="wrap"><span>FROSTBOUND · Проект «Ковчег»</span><span>Сборка в разработке · Иллюстрации — концепт-арт</span></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
 <script src="format.js"></script><script src="posts.js"></script><script>
 const $=q=>document.querySelector(q),dialog=$('dialog')
+function modLink(id,url){
+ if(!/^https:\/\/modrinth\.com\/(?:[a-z]{2}(?:-[a-zA-Z]+)?\/)?mod\/[a-zA-Z0-9_-]+\/?$/.test(url))return
+ const a=document.createElement('a')
+ a.textContent='Скачать на Modrinth';a.href=url;a.rel='noopener noreferrer';a.target='_blank'
+ document.getElementById(id).replaceWith(a)
+}
+modLink('frostwood','')
+modLink('frostboundsnow','')
 const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const posts=entries.map(e=>[e.category,e.date,e.title,e.summary,...e.paragraphs].map(escapeText))
 const cover=i=>mediaPath(entries[i].cover)?'<img class="art" style="object-fit:cover;height:auto" alt="" src="'+entries[i].cover+'">':art(Math.max(0,['Моды','Карта','Лор'].indexOf(posts[i][0])))
