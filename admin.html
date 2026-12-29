@@ -2,6 +2,26 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 4% 70px;background:#0b1118;color:#edf3f7;font:16px/1.5 Arial,sans-serif;color-scheme:dark}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #293847}header b{letter-spacing:2px}a,small,summary{color:#ffaf58}a{text-decoration:none}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:38px;margin-top:30px}button,input,textarea,select,.file{font:inherit;color:inherit;background:#111c28;border:1px solid #324252;padding:9px 13px;border-radius:6px;max-width:100%}button,summary,.file{cursor:pointer}button:hover,.file:hover,button.active{border-color:#ffaf58}button:disabled{opacity:.55}input,textarea,select,aside button{width:100%}textarea{resize:vertical;display:block}button,.file{font-size:14px;font-weight:bold}.gold{color:#151c21;background:#ffaf58;border-color:#ffaf58}h1{font-size:28px;margin:0 0 16px}label,aside h2{display:block;color:#bbcbd8;font-size:14px;margin:15px 0 5px}aside h2{letter-spacing:1px;text-transform:uppercase;margin-top:26px}aside button{text-align:left;margin-bottom:6px;overflow-wrap:anywhere}.bar>*{margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{margin:12px 0;gap:6px}p,#status,#saved{color:#aabed0}#saved,#status,details{font-size:14px}#status{color:#ffd096;white-space:pre-wrap}#status:empty{display:none}dialog{border:1px solid #40505e;background:#101923;color:white;border-radius:10px;width:min(670px,95vw);padding:24px;max-height:90dvh;overflow-wrap:anywhere}dialog::backdrop{background:#02070dda}dialog button:first-child{position:sticky;top:0;float:right;z-index:1}article p{font-size:17px;color:#c5d0dc}#sample{aspect-ratio:2;background:url(art.webp) center var(--y)/100% 300%;border-radius:6px}#thumb{max-height:115px;max-width:100%;border-radius:5px}#thumb:not([src]){display:none}#tools button{padding:7px 10px}fieldset{border:0;padding:0;margin:0;min-width:0}details{margin-top:20px}#err{color:#ffb89a}#danger{color:#ffb89a;margin-left:auto}input:focus,textarea:focus{outline:1px solid #ffaf58}#title{font-weight:bold;font-size:19px}
 @media(max-width:720px){main{grid-template-columns:1fr;gap:22px;margin-top:18px}aside h2{margin:10px 0 4px}aside button{width:auto;margin-right:5px}.pair{grid-template-columns:1fr;gap:0}header b{font-size:14px}#danger{margin:0}input,select,textarea{font-size:16px}}
+*{scrollbar-color:#485c70 #101923;scrollbar-width:thin}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:#101923}::-webkit-scrollbar-thumb{background:#485c70;border:2px solid #101923;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#738aa1}
+#view{padding:0;font:16px Arial,sans-serif;max-height:88dvh;width:min(670px,94%);overflow-wrap:anywhere}
+#view .tabs{display:flex;gap:6px;position:sticky;top:0;background:#101923;padding:12px;border-bottom:1px solid #293847;z-index:2}
+.tabs button[aria-pressed=true]{color:#ffaf58;background:#29221c;border-color:#78502a}
+.tabs button:last-child{margin-left:auto}
+#view[data-mode=card]{width:min(443px,96%)}
+#view[data-mode=card] #sheet{margin:20px auto;width:min(calc(100% - 24px),max(0px,28.667vw - 15px),398px);background:#111b25;border:1px solid #26323c;border-radius:9px;overflow:hidden}
+#view[data-mode=card] article{padding:22px}
+#sample{border-radius:0}
+#view article{padding:38px}
+#view .meta{display:flex;align-items:center;gap:15px;color:#aab8c5;font-size:14px;flex-wrap:wrap}
+#view small{font:bold 13px monospace;text-transform:uppercase;letter-spacing:1px}
+#view h2{font-size:clamp(27px,2.4vw,36px);letter-spacing:-1px;margin:16px 0 24px}
+#view h3{font-size:22px;margin:14px 0 10px;line-height:1.2}
+#view p{line-height:1.55}
+#view[data-mode=card] p{font-size:16px;color:#aebcca;margin:0}
+#view li{line-height:1.6;color:#c5d0dc}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){#view[data-mode=card] #sheet{width:calc(45vw - 11px)}}
+@media(max-width:680px){#view[data-mode=card] #sheet{width:min(90vw,calc(100% - 16px))}#view[data-mode=card]{width:96%;max-width:none}#view article{padding:32px 22px}.tabs button{padding:8px;font-size:13px}}
 </style>
 <header><b>FROSTBOUND <small> / Редактор</small></b><a href="./" target="_blank" rel="noopener">Открыть сайт</a></header>
 <main><aside><button id="new" class="gold">＋ Новая запись</button><h2>Черновики</h2><div id="drafts"></div><h2>На сайте</h2><div id="published"></div><details><summary>Как подключить GitHub</summary><p>Создай <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">Fine-grained token</a>. Выбери Only select repositories → KK1CH/frostbound. В Repository permissions дай Contents → Read and write. Установи срок действия.</p><p>Введи ключ только при публикации. Он отправляется в API GitHub и очищается после попытки. Не пересылай его и не добавляй в файлы сайта.</p></details></aside>
@@ -11,7 +31,7 @@
 <div class="bar"><label class="file">Выбрать обложку<input hidden type="file" accept="image/*" id="cover"></label><button id="clear">Вернуть стандартную</button></div><img id="thumb" alt="Обложка">
 <label for="text">Текст статьи</label><div class="bar" id="tools"><button data-mark="**">Жирный</button><button data-mark="*"><i>Курсив</i></button><button data-mark="## ">Подзаголовок</button><button data-mark="- ">Список</button><button data-mark="[">Ссылка</button><label class="file">＋ Снимок<input hidden type="file" accept="image/*" id="photo"></label></div><textarea rows="11" id="text" placeholder="Каждая новая строка — отдельный абзац. Снимки можно вставлять через Ctrl + V."></textarea>
 <div id="saved"></div><div class="bar"><button id="preview">Предпросмотр</button><button class="gold" id="publish">Опубликовать</button><button id="danger">Удалить черновик</button></div></fieldset><p id="status" role="status"></p><details><summary>Где хранятся черновики?</summary><p>Только в этом браузере на этом устройстве. Очистка данных сайта удалит их. Картинки сжимаются в WebP. Дата на карточке не откладывает публикацию. Удаление черновика не удаляет статью с сайта.</p></details></section></main>
-<dialog id="view"><button onclick="this.parentNode.close()">Закрыть</button><div id="sample"></div><article></article></dialog>
+<dialog id="view" aria-label="Предпросмотр"><div class="tabs"><button id="cardTab">Карточка</button><button id="articleTab">Статья</button><button onclick="el('view').close()">Закрыть</button></div><div id="sheet"><div id="sample"></div><article></article></div></dialog>
 <dialog id="confirm"><h2>Публикация на GitHub Pages</h2><p id="question"></p><p>Текст и выбранные изображения станут общедоступными в KK1CH/frostbound и останутся в истории GitHub. Обновление сайта может занять несколько минут.</p><label for="key">Ключ GitHub · Contents — Read and write</label><input id="key" type="password" autocomplete="off" placeholder="github_pat_…"><p id="err" role="alert"></p><div class="bar"><button id="send" class="gold">Подтвердить публикацию</button><button id="cancel">Отмена</button></div></dialog>
 <script src="format.js"></script><script src="posts.js"></script><script>
 const el=id=>document.getElementById(id),txt=el('text'),modal=el('confirm'),fields=['title','category','date','summary','text'],storeKey='frostbound-editor-v1'
@@ -64,9 +84,17 @@ function entry(){
  if(lines.some(l=>l.startsWith('!снимок-')&&!Object.hasOwn(d.images,l)))throw Error('Проверь метки снимков. Каждая должна занимать отдельную строку.')
  return {id:d.id,title:d.title.trim(),category:d.category.trim(),date:d.date?new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'',iso:d.date,summary:d.summary.trim(),cover:d.cover,paragraphs:lines.map(l=>Object.hasOwn(d.images,l)?'!'+d.images[l]:l)}
 }
-el('preview').onclick=()=>{
+el('preview').onclick=()=>previewMode('article')
+el('cardTab').onclick=()=>previewMode('card')
+el('articleTab').onclick=()=>previewMode('article')
+function previewMode(mode){
  try{const p=entry(),s=el('sample');s.style.background=mediaPath(p.cover,true)?'center/cover url("'+p.cover+'")':'';s.style.setProperty('--y',Math.max(0,['Моды','Карта','Лор'].indexOf(p.category))*50+'%')
- document.querySelector('article').innerHTML='<small>'+safe(p.category)+' · '+safe(p.date)+'</small><h2>'+safe(p.title)+'</h2>'+formatPost(p.paragraphs,true);el('view').showModal();el('view').scrollTop=0
+ const v=el('view'),card=mode==='card'
+ v.setAttribute('data-mode',mode)
+ el('cardTab').setAttribute('aria-pressed',String(card));el('articleTab').setAttribute('aria-pressed',String(!card))
+ const meta='<div class="meta"><small>'+safe(p.category)+'</small>'+safe(p.date)+'</div>'
+ document.querySelector('article').innerHTML=meta+(card?'<h3>'+safe(p.title)+'</h3><p>'+safe(p.summary)+'</p>':'<h2>'+safe(p.title)+'</h2>'+formatPost(p.paragraphs,true))
+ if(!v.open)v.showModal();v.scrollTop=0
  }catch(e){flash(e.message)}
 }
 el('publish').onclick=()=>{
